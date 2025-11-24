@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Produk Digital - LZ Store</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Preloader Styles */
+        #preloader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #f7f7f7; z-index: 9999; display: flex;
+            justify-content: center; align-items: center; transition: opacity 0.5s ease-out;
+        }
+        .preloader-spinner {
+            border: 4px solid #10b981; border-top: 4px solid transparent;
+            border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        /* Style Tambahan untuk Card Hover Effect */
+        .product-card-base {
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+        .product-card-base:hover {
+            transform: translateY(-5px); /* Efek terangkat */
+        }
+    </style>
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div id="preloader">
+        <div class="preloader-spinner"></div>
+    </div>
+
+    <header class="bg-emerald-600 text-white p-4 shadow-md sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold">LZ Store</h1>
+            
+            <nav class="hidden md:flex items-center space-x-6 text-lg">
+                <a href="index.html" class="hover:text-emerald-200">Home</a>
+                <a href="#catalog" class="hover:text-emerald-200 font-bold">Katalog</a>
+                <div class="relative cursor-pointer hover:text-emerald-200" onclick="openCartModal()">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                        <path d="M6 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+                        <path d="M17 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+                        <path d="M17 17h-11v-14h-2" />
+                        <path d="M6 5l14 1l-1 7h-13" />
+                    </svg>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
+                        0
+                    </span>
+                </div>
+            </nav>
+
+            <button class="md:hidden" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-8 h-8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+
+        <div id="mobileMenu" class="md:hidden hidden bg-emerald-700 p-4 space-y-3 text-lg">
+            <a href="index.html" class="block hover:text-emerald-200">Home</a>
+            <a href="#catalog" class="block hover:text-emerald-200">Katalog</a>
+        </div>
+    </header>
+
+    <div class="container mx-auto px-4 py-6 flex flex-col items-center bg-white shadow-sm">
+        <p class="text-sm text-gray-500 mb-6">Koleksi terlengkap template, preset, dan software premium.</p>
+        
+        <div class="w-full max-w-lg">
+            <form onsubmit="event.preventDefault(); filterProducts();" class="flex items-center border border-gray-300 rounded-lg overflow-hidden bg-white shadow-sm">
+                <input type="text" id="search-input" placeholder="Cari template CapCut, preset Lightroom, atau software..." class="w-full px-4 py-2.5 focus:outline-none text-sm" autofocus>
+                <button type="submit" class="bg-emerald-500 hover:bg-emerald-600 text-white p-3 transition duration-150">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" /></svg>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <main class="container mx-auto px-4 py-8">
+        
+        <section id="best" class="mb-10">
+            <h2 class="text-2xl font-bold text-gray-800 mb-5" data-aos="fade-right">✨ Pilihan Terbaik</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <div class="product-card-base bg-white rounded-xl shadow-lg overflow-hidden border-t-4 border-emerald-500 hover:shadow-xl" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="https://img.lazcdn.com/g/ff/kf/Sa98e0af27ca94a3f8e2665e99c985ff9K.jpg_720x720q80.jpg" alt="CapCut Pro Template" class="w-full h-40 object-cover">
+                    <div class="p-5">
+                        <span class="text-xs font-semibold text-emerald-600 bg-emerald-100 px-2 py-0.5 rounded-full mb-2 inline-block">BEST SELLER</span>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">500+ CapCut Pro Template Pack</h3>
+                        <p class="text-2xl font-bold text-emerald-700 mb-4">Rp 59.000</p>
+                        <button onclick="addToCart('prod-capcut')" class="block text-center bg-emerald-500 text-white py-2.5 rounded-lg font-medium hover:bg-emerald-600 transition">Lihat & Beli</button>
+                    </div>
+                </div>
+
+                <div class="product-card-base bg-white rounded-xl shadow-lg overflow-hidden border-t-4 border-emerald-500 hover:shadow-xl" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYpvNifzXJZyQ0gk_xmKjT7Auc7SnLSwAaLA&s" alt="Lightroom Preset" class="w-full h-40 object-cover">
+                    <div class="p-5">
+                        <span class="text-xs font-semibold text-sky-600 bg-sky-100 px-2 py-0.5 rounded-full mb-2 inline-block">FOTO EDIT</span>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">150x Preset Lightroom Mobile V.7</h3>
+                        <p class="text-2xl font-bold text-emerald-700 mb-4">Rp 75.000</p>
+                        <button onclick="addToCart('prod-lr-preset')" class="block text-center bg-emerald-500 text-white py-2.5 rounded-lg font-medium hover:bg-emerald-600 transition">Lihat & Beli</button>
+                    </div>
+                </div>
+
+                <div class="product-card-base bg-white rounded-xl shadow-lg overflow-hidden border-t-4 border-emerald-500 hover:shadow-xl" data-aos="zoom-in" data-aos-delay="300">
+                    <img src="https://cdn.vertex42.com/ExcelTemplates/Images/excel-spreadsheet-templates-by-vertex42-730x382.png" alt="Template Word Bisnis" class="w-full h-40 object-cover">
+                    <div class="p-5">
+                        <span class="text-xs font-semibold text-amber-600 bg-amber-100 px-2 py-0.5 rounded-full mb-2 inline-block">DOKUMEN</span>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">30x Template Proposal Bisnis Premium</h3>
+                        <p class="text-2xl font-bold text-emerald-700 mb-4">Rp 45.000</p>
+                        <button onclick="addToCart('prod-word')" class="block text-center bg-emerald-500 text-white py-2.5 rounded-lg font-medium hover:bg-emerald-600 transition">Lihat & Beli</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        ---
+
+        <section id="catalog" class="mb-12">
+            <h2 class="text-2xl font-bold text-gray-800 mb-5" data-aos="fade-right">🛒 Katalog Produk Lengkap</h2>
+            
+            <div id="product-list" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+                
+                <div class="product-item product-card-base bg-white rounded-lg shadow-md overflow-hidden" data-aos="fade-up" data-aos-delay="100" data-category="Template">
+                    <img src="https://cdn.vertex42.com/ExcelTemplates/Images/excel-spreadsheet-templates-by-vertex42-730x382.png" alt="Template Excel" class="w-full h-32 object-cover">
+                    <div class="p-4">
+                        <h4 class="font-medium text-gray-900 truncate">Template Excel Budgeting Pro</h4>
+                        <p class="text-emerald-500 font-bold text-lg mt-1">Rp 25.000</p>
+                        <button onclick="addToCart('prod-excel')" class="w-full mt-3 text-sm bg-emerald-500 text-white py-2 rounded-lg hover:bg-emerald-600 transition">Beli Sekarang</button>
+                    </div>
+                </div>
+
+                <div class="product-item product-card-base bg-white rounded-lg shadow-md overflow-hidden" data-aos="fade-up" data-aos-delay="150" data-category="Preset">
+                    <img src="https://tint.creativemarket.com/6pgtttRNaIGLfXlzid9-jInlcVydrcv0GDPUA4OptCY/width:1200/height:800/gravity:nowe/rt:fill-down/el:1/czM6Ly9maWxlcy5jcmVhdGl2ZW1hcmtldC5jb20vaW1hZ2VzL3NjcmVlbnNob3RzL3Byb2R1Y3RzLzEwODIvMTA4MjIvMTA4MjI5MTQvY2luZW1hdGljLWx1eC12aWRlby1sdXRzLXBhY2stZm9yLWZpbmFsLWN1dC1wcmVtaWVyZS1wcm8tZGF2aW5jaS1yZXNvbHZlLWZpbG1vcmEtMDUtby5qcGc?1629776467" alt="Preset LUT" class="w-full h-32 object-cover">
+                    <div class="p-4">
+                        <h4 class="font-medium text-gray-900 truncate">20x LUT Cinematic Video Pack</h4>
+                        <p class="text-emerald-500 font-bold text-lg mt-1">Rp 55.000</p>
+                        <button onclick="addToCart('prod-lut')" class="w-full mt-3 text-sm bg-emerald-500 text-white py-2 rounded-lg hover:bg-emerald-600 transition">Beli Sekarang</button>
+                    </div>
+                </div>
+
+                <div class="product-item product-card-base bg-white rounded-lg shadow-md overflow-hidden" data-aos="fade-up" data-aos-delay="200" data-category="Ebook">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3ICPSYPpRBrcce0XWxgiz-IJZR0xxXSVk9Q&s" alt="Ebook Bisnis" class="w-full h-32 object-cover">
+                    <div class="p-4">
+                        <h4 class="font-medium text-gray-900 truncate">Ebook: Strategi Marketing Digital</h4>
+                        <p class="text-emerald-500 font-bold text-lg mt-1">Rp 99.000</p>
+                        <button onclick="addToCart('prod-ebook')" class="w-full mt-3 text-sm bg-emerald-500 text-white py-2 rounded-lg hover:bg-emerald-600 transition">Beli Sekarang</button>
+                    </div>
+                </div>
+                
+                <div class="product-item product-card-base bg-white rounded-lg shadow-md overflow-hidden" data-aos="fade-up" data-aos-delay="250" data-category="Template">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRf3dAbTCcBHr9jWsbSbYixcU_uE5T-1_uoVA&s" class="w-full h-32 object-cover">
+                    <div class="p-4">
+                        <h4 class="font-medium text-gray-900 truncate">50x Template CV Word Kreatif</h4>
+                        <p class="text-emerald-500 font-bold text-lg mt-1">Rp 29.000</p>
+                        <button onclick="addToCart('prod-cv')" class="w-full mt-3 text-sm bg-emerald-500 text-white py-2 rounded-lg hover:bg-emerald-600 transition">Beli Sekarang</button>
+                    </div>
+                </div>
+
+                <div class="product-item product-card-base bg-white rounded-lg shadow-md overflow-hidden" data-aos="fade-up" data-aos-delay="300" data-category="Design">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTctpA-NWqGlfXRFldEZgqDdm_fimAfx5PJCQ&s" alt="Mockup Pack" class="w-full h-32 object-cover">
+                    <div class="p-4">
+                        <h4 class="font-medium text-gray-900 truncate">Ultimate T-Shirt Mockup Bundle</h4>
+                        <p class="text-emerald-500 font-bold text-lg mt-1">Rp 65.000</p>
+                        <button onclick="addToCart('prod-mockup')" class="w-full mt-3 text-sm bg-emerald-500 text-white py-2 rounded-lg hover:bg-emerald-600 transition">Beli Sekarang</button>
+                    </div>
+                </div>
+                
+                <div class="product-item product-card-base bg-white rounded-lg shadow-md overflow-hidden" data-aos="fade-up" data-aos-delay="350" data-category="Software">
+                    <img src="https://www.k7computing.com/img/hu-products/avp-middle-banner.png" alt="Software License Key" class="w-full h-32 object-cover">
+                    <div class="p-4">
+                        <h4 class="font-medium text-gray-900 truncate">Lisensi Anti-Virus Premium 1 Tahun</h4>
+                        <p class="text-emerald-500 font-bold text-lg mt-1">Rp 120.000</p>
+                        <button onclick="addToCart('prod-antivirus')" class="w-full mt-3 text-sm bg-emerald-500 text-white py-2 rounded-lg hover:bg-emerald-600 transition">Beli Sekarang</button>
+                    </div>
+                </div>
+
+                <div class="product-item product-card-base bg-white rounded-lg shadow-md overflow-hidden" data-aos="fade-up" data-aos-delay="400" data-category="Template">
+                    <img src="https://img.freepik.com/free-psd/editable-business-presentation-template-psd-modern-design-set_53876-138527.jpg?semt=ais_hybrid&w=740&q=80" alt="PPT Template" class="w-full h-32 object-cover">
+                    <div class="p-4">
+                        <h4 class="font-medium text-gray-900 truncate">Template Power Point Presentasi Modern</h4>
+                        <p class="text-emerald-500 font-bold text-lg mt-1">Rp 35.000</p>
+                        <button onclick="addToCart('prod-ppt')" class="w-full mt-3 text-sm bg-emerald-500 text-white py-2 rounded-lg hover:bg-emerald-600 transition">Beli Sekarang</button>
+                    </div>
+                </div>
+                
+                <div class="product-item product-card-base bg-white rounded-lg shadow-md overflow-hidden" data-aos="fade-up" data-aos-delay="450" data-category="Design">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPTcI2BnTyj0V8fTc-m8jyQipTHM7vkyxmoQ&s" class="w-full h-32 object-cover">
+                    <div class="p-4">
+                        <h4 class="font-medium text-gray-900 truncate">Creative Font Bundle (100 Font)</h4>
+                        <p class="text-emerald-500 font-bold text-lg mt-1">Rp 49.000</p>
+                        <button onclick="addToCart('prod-font')" class="w-full mt-3 text-sm bg-emerald-500 text-white py-2 rounded-lg hover:bg-emerald-600 transition">Beli Sekarang</button>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+        
+    </main>
+    
+    <div id="cartModal" class="hidden fixed inset-0 bg-gray-900 bg-opacity-75 z-[60] flex items-center justify-center">
+        <div class="bg-white rounded-lg shadow-2xl w-full max-w-md m-4 transform transition-all duration-300 scale-100">
+            <div class="p-5 border-b flex justify-between items-center bg-emerald-100 rounded-t-lg">
+                <h3 class="text-xl font-bold text-emerald-800">Keranjang Belanja Anda</h3>
+                <button onclick="closeCartModal()" class="text-gray-500 hover:text-gray-900">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+
+            <div id="cartItems" class="p-5 max-h-80 overflow-y-auto space-y-3">
+                <p class="text-gray-500 italic">Keranjang kosong.</p>
+            </div>
+
+            <div class="p-5 border-t space-y-4">
+                <div class="flex justify-between items-center font-bold text-lg">
+                    <span>Total Harga:</span>
+                    <span id="cartTotal" class="text-emerald-600">Rp 0</span>
+                </div>
+                
+                <button onclick="checkoutCart()" 
+                        class="w-full bg-emerald-600 text-white font-bold py-3 rounded-lg hover:bg-emerald-700 transition disabled:opacity-50"
+                        id="checkoutButton">
+                    Checkout Semua Barang
+                </button>
+            </div>
+        </div>
+    </div>
+    <footer class="bg-gray-800 text-white mt-10">
+        <div class="container mx-auto px-4 py-6 text-center text-sm">
+            &copy; 2025 LZ Store. Dibuat dengan Tailwind CSS.
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        // DATA PRODUK (Diperlukan untuk Modal)
+        const productsData = {
+            'prod-capcut': { name: "500+ CapCut Pro Template Pack", price: 59000 },
+            'prod-lr-preset': { name: "150x Preset Lightroom Mobile V.7", price: 75000 },
+            'prod-word': { name: "30x Template Proposal Bisnis Premium", price: 45000 },
+            'prod-excel': { name: "Template Excel Budgeting Pro", price: 25000 },
+            'prod-lut': { name: "20x LUT Cinematic Video Pack", price: 55000 },
+            'prod-ebook': { name: "Ebook: Strategi Marketing Digital", price: 99000 },
+            'prod-cv': { name: "50x Template CV Word Kreatif", price: 29000 },
+            'prod-mockup': { name: "Ultimate T-Shirt Mockup Bundle", price: 65000 },
+            'prod-antivirus': { name: "Lisensi Anti-Virus Premium 1 Tahun", price: 120000 },
+            'prod-ppt': { name: "Template Power Point Presentasi Modern", price: 35000 },
+            'prod-font': { name: "Creative Font Bundle (100 Font)", price: 49000 }
+        };
+
+        let cart = []; // Array untuk menyimpan objek produk yang dibeli
+
+        // FUNGSI UTILITY
+        function formatRupiah(number) {
+            return 'Rp ' + number.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        }
+
+        function updateCartCount() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-count').textContent = totalItems;
+            return totalItems;
+        }
+
+        // FUNGSI KERANJANG
+        function addToCart(productId) {
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ id: productId, quantity: 1 });
+            }
+            
+            updateCartCount();
+            console.log(`Produk ditambahkan. Total: ${updateCartCount()}`);
+            // alert('Produk berhasil ditambahkan ke keranjang! Total item: ' + updateCartCount()); // Nonaktifkan alert agar tidak terlalu mengganggu
+        }
+
+        // FUNGSI MODAL
+        function openCartModal() {
+            const cartItemsContainer = document.getElementById('cartItems');
+            let total = 0;
+            let cartContent = '';
+
+            if (cart.length === 0) {
+                cartContent = '<p class="text-gray-500 italic">Keranjang kosong.</p>';
+                document.getElementById('checkoutButton').disabled = true;
+            } else {
+                document.getElementById('checkoutButton').disabled = false;
+                
+                cart.forEach(item => {
+                    const product = productsData[item.id];
+                    const itemTotal = product.price * item.quantity;
+                    total += itemTotal;
+                    
+                    cartContent += `
+                        <div class="flex justify-between items-center border-b pb-2">
+                            <div>
+                                <p class="font-medium text-gray-800">${product.name}</p>
+                                <p class="text-sm text-gray-500">${formatRupiah(product.price)} x ${item.quantity}</p>
+                            </div>
+                            <span class="font-semibold text-emerald-600">${formatRupiah(itemTotal)}</span>
+                        </div>
+                    `;
+                });
+            }
+            
+            cartItemsContainer.innerHTML = cartContent;
+            document.getElementById('cartTotal').textContent = formatRupiah(total);
+            document.getElementById('cartModal').classList.remove('hidden');
+        }
+
+        function closeCartModal() {
+            document.getElementById('cartModal').classList.add('hidden');
+        }
+        
+        // FUNGSI CHECKOUT (MERESET KERANJANG)
+        function checkoutCart() {
+            const totalDisplay = document.getElementById('cartTotal').textContent;
+            
+            // 1. Konfirmasi Checkout
+            if (confirm(`Apakah Anda yakin ingin melakukan checkout dengan total ${totalDisplay}?`)) {
+                // 2. Kosongkan array keranjang (RESET)
+                cart = [];
+                
+                // 3. Perbarui hitungan keranjang di navbar menjadi 0
+                updateCartCount();
+                
+                // 4. Tutup modal
+                closeCartModal();
+                
+                alert(`Checkout berhasil! Pembelian Anda sebesar ${totalDisplay} telah diproses. Keranjang Anda kosong.`);
+            }
+        }
+
+        // FUNGSI LAIN
+        AOS.init({ once: true, offset: 50, duration: 800, });
+
+        window.addEventListener('load', function() {
+            const preloader = document.getElementById('preloader');
+            setTimeout(() => {
+                preloader.style.opacity = '0';
+                setTimeout(() => {
+                    preloader.style.display = 'none';
+                }, 500); 
+            }, 500); 
+        });
+        
+        function filterProducts() {
+            const input = document.getElementById('search-input').value.toLowerCase();
+            const productList = document.getElementById('product-list');
+            const products = productList.getElementsByClassName('product-item');
+
+            for (let i = 0; i < products.length; i++) {
+                const title = products[i].querySelector('h4').textContent.toLowerCase();
+                
+                if (title.includes(input)) {
+                    products[i].style.display = "";
+                } else {
+                    products[i].style.display = "none";
+                }
+            }
+        }
+    </script>
+</body>
+</html>

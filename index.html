@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Commerce Green Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <style>
+    #preloader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body class="bg-green-50">
+  <!-- PRELOADER -->
+  <div id="preloader">
+    <div class="animate-spin rounded-full h-20 w-20 border-t-4 border-green-600"></div>
+  </div>
+
+ <header class="bg-emerald-600 text-white p-4 shadow-md sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold">LZ Store</h1>
+            <nav class="hidden md:flex space-x-6 text-lg">
+                <a href="#home" class="hover:text-emerald-200 font-bold">Home</a>
+                <a href="katalog.html" class="hover:text-emerald-200">Katalog</a> 
+            </nav>
+            <button class="md:hidden" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-8 h-8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+
+        <div id="mobileMenu" class="md:hidden hidden bg-emerald-700 p-4 space-y-3 text-lg">
+            <a href="#home" class="block hover:text-emerald-200">Home</a>
+            <a href="katalog.html" class="block hover:text-emerald-200">Katalog</a>
+        </div>
+    </header>
+
+  <section class="p-6 text-center" data-aos="fade-up">
+    <h2 class="text-2xl font-bold mb-4 text-green-700">Best Seller</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-white p-4 rounded-xl shadow" data-aos="zoom-in" data-aos-delay="100">
+        <img src="https://img.lazcdn.com/g/ff/kf/Sa98e0af27ca94a3f8e2665e99c985ff9K.jpg_720x720q80.jpg" class="mx-auto rounded-lg" />
+        <h3 class="mt-3 font-bold text-lg">CapCut Pro</h3>
+        <p class="text-sm text-gray-600">Template premium kualitas HD.</p>
+        <button class="mt-3 bg-green-600 text-white px-4 py-2 rounded-lg">Beli</button>
+      </div>
+      <div class="bg-white p-4 rounded-xl shadow" data-aos="zoom-in" data-aos-delay="200">
+        <img src="https://cdn.vertex42.com/ExcelTemplates/Images/excel-spreadsheet-templates-by-vertex42-730x382.png" class="mx-auto rounded-lg" />
+        <h3 class="mt-3 font-bold text-lg">Template Excel</h3>
+        <p class="text-sm text-gray-600">Template profesional untuk tugas & kerja.</p>
+        <button class="mt-3 bg-green-600 text-white px-4 py-2 rounded-lg">Beli</button>
+      </div>
+      <div class="bg-white p-4 rounded-xl shadow" data-aos="zoom-in" data-aos-delay="300">
+        <img src="https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/catalog-image/96/MTA-182203780/kaspersky_software_original_kaspersky__premium_1-device_full01_brs9qaoa.jpg" class="mx-auto rounded-lg" />
+        <h3 class="mt-3 font-bold text-lg">Software Premium</h3>
+        <p class="text-sm text-gray-600">Software lengkap untuk kebutuhan editing.</p>
+        <button class="mt-3 bg-green-600 text-white px-4 py-2 rounded-lg">Beli</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- APA KATA ORANG -->
+  <section class="p-6 bg-white mt-10" data-aos="fade-up">
+    <h2 class="text-2xl font-bold text-center mb-4 text-green-700">Apa Kata Orang?</h2>
+    <div class="space-y-4 max-w-3xl mx-auto">
+      <div class="p-4 bg-green-100 rounded-lg shadow" data-aos="fade-right">
+        <p class="text-gray-700">"Produknya bagus banget! CapCut Pro Template nya keren parah!"</p>
+        <span class="text-green-700 font-bold">— Arif</span>
+      </div>
+      <div class="p-4 bg-green-100 rounded-lg shadow" data-aos="fade-left">
+        <p class="text-gray-700">"Software yang dijual lengkap dan sangat membantu kerja saya."</p>
+        <span class="text-green-700 font-bold">— Dimas</span>
+      </div>
+      <div class="p-4 bg-green-100 rounded-lg shadow" data-aos="fade-right">
+        <p class="text-gray-700">"Template Word-nya rapi dan sangat profesional!"</p>
+        <span class="text-green-700 font-bold">— Siti</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-green-700 text-white p-6 text-center mt-10">
+    <p>&copy; 2025 Green Market Store. All rights reserved.</p>
+  </footer>
+
+  <!-- SECTION: Katalog Lengkap -->
+  <section class="p-6 bg-green-50" data-aos="fade-up">
+    <h2 class="text-2xl font-bold text-center text-green-700 mb-6">Katalog Lengkap</h2>
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+      <div class="bg-white shadow rounded-xl p-4" data-aos="zoom-in" data-aos-delay="100">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYpvNifzXJZyQ0gk_xmKjT7Auc7SnLSwAaLA&s" class="rounded-lg mx-auto" />
+        <h3 class="font-bold mt-2">Preset Lightroom</h3>
+        <p class="text-sm text-gray-600">Preset aesthetic viral.</p>
+        <button class="mt-3 bg-green-600 text-white px-4 py-2 rounded-lg w-full">Beli</button>
+      </div>
+      <div class="bg-white shadow rounded-xl p-4" data-aos="zoom-in" data-aos-delay="200">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgrWOmjeMo9CBmseR6pKlpU2Zna6kT41EQYw&s" class="rounded-lg mx-auto" />
+        <h3 class="font-bold mt-2">Plugin Editing</h3>
+        <p class="text-sm text-gray-600">Plugin siap pakai.</p>
+        <button class="mt-3 bg-green-600 text-white px-4 py-2 rounded-lg w-full">Beli</button>
+      </div>
+      <div class="bg-white shadow rounded-xl p-4" data-aos="zoom-in" data-aos-delay="300">
+        <img src="https://static.vecteezy.com/system/resources/previews/002/676/488/non_2x/premium-alphabet-royal-style-golden-font-modern-type-for-elite-logo-headline-monogram-creative-lettering-and-beautiful-typography-minimal-style-serif-letters-typographic-design-vector.jpg" class="rounded-lg mx-auto" />
+        <h3 class="font-bold mt-2">Font Premium</h3>
+        <p class="text-sm text-gray-600">Font profesional.</p>
+        <button class="mt-3 bg-green-600 text-white px-4 py-2 rounded-lg w-full">Beli</button>
+      </div>
+      <div class="bg-white shadow rounded-xl p-4" data-aos="zoom-in" data-aos-delay="400">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsKJYzn3KeodMJf-vgkcLhmXMDyTXjVKE6ww&s" class="rounded-lg mx-auto" />
+        <h3 class="font-bold mt-2">Software Ultra Pro</h3>
+        <p class="text-sm text-gray-600">Software lengkap kebutuhan editing.</p>
+        <button class="mt-3 bg-green-600 text-white px-4 py-2 rounded-lg w-full">Beli</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: Kenapa Harus Beli di Sini -->
+  <section class="p-6 bg-white mt-10" data-aos="fade-up">
+    <h2 class="text-2xl text-center font-bold text-green-700 mb-6">Kenapa Harus Belanja di Green Market?</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+      <div class="p-6 bg-green-100 rounded-xl shadow" data-aos="flip-left">
+        <h3 class="font-bold text-lg text-green-700">Produk Lengkap</h3>
+        <p class="text-gray-700 text-sm mt-2">Semua kebutuhan editing, tugas, dan software ada di sini.</p>
+      </div>
+      <div class="p-6 bg-green-100 rounded-xl shadow" data-aos="flip-left" data-aos-delay="200">
+        <h3 class="font-bold text-lg text-green-700">Harga Murah</h3>
+        <p class="text-gray-700 text-sm mt-2">Harga lebih hemat dibanding marketplace lain.</p>
+      </div>
+      <div class="p-6 bg-green-100 rounded-xl shadow" data-aos="flip-left" data-aos-delay="400">
+        <h3 class="font-bold text-lg text-green-700">Fast Respond</h3>
+        <p class="text-gray-700 text-sm mt-2">Admin cepat tanggap 24/7.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: F.A.Q. -->
+  <section class="p-6 bg-green-50 mt-10" data-aos="fade-up">
+    <h2 class="text-2xl text-center font-bold text-green-700 mb-6">Frequently Asked Questions</h2>
+    <div class="max-w-3xl mx-auto space-y-4">
+      <div class="bg-white p-4 rounded-xl shadow" data-aos="fade-right">
+        <h3 class="font-bold text-green-700">Apakah produk di sini aman?</h3>
+        <p class="text-gray-700 text-sm">Aman 100%, file selalu diperbarui dan diperiksa sebelum upload.</p>
+      </div>
+      <div class="bg-white p-4 rounded-xl shadow" data-aos="fade-left">
+        <h3 class="font-bold text-green-700">Apa ada garansi file?</h3>
+        <p class="text-gray-700 text-sm">Jika file rusak, admin siap kirim ulang kapan saja.</p>
+      </div>
+      <div class="bg-white p-4 rounded-xl shadow" data-aos="fade-right">
+        <h3 class="font-bold text-green-700">Metode pembayaran apa saja?</h3>
+        <p class="text-gray-700 text-sm">Dana, OVO, GoPay, Bank Transfer.</p>
+      </div>
+    </div>
+  </section>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init();
+
+    window.addEventListener('load', () => {
+      const preloader = document.getElementById('preloader');
+      preloader.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
